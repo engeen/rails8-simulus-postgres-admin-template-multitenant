@@ -1,14 +1,14 @@
-<% content_for :title, "Dashboard" %>
+<% content_for :title, t(".title") %>
 
 <section class="admin-card mb-4">
-  <h2 class="h4 mb-3">Dashboard</h2>
-  <p class="mb-1 text-secondary">Личный кабинет пользователя в стиле админского дашборда.</p>
-  <p class="mb-0">Текущий аккаунт: <strong><%= current_account&.name || "Не назначен" %></strong></p>
+  <h2 class="h4 mb-3"><%= t(".heading") %></h2>
+  <p class="mb-1 text-secondary"><%= t(".intro") %></p>
+  <p class="mb-0"><%= t(".current_account") %>: <strong><%= current_account&.name || t(".unassigned") %></strong></p>
 </section>
 
 <section class="admin-card admin-card--soft">
-  <h3 class="h6 text-uppercase text-secondary mb-2">Account</h3>
+  <h3 class="h6 text-uppercase text-secondary mb-2"><%= t(".account_label") %></h3>
   <% membership = current_user.users_accounts.includes(:account).find_by(account: current_account) %>
-  <p class="mb-1">Роль в аккаунте: <strong><%= membership&.role || "member" %></strong></p>
-  <p class="mb-0">Email: <%= current_user.email %></p>
+  <p class="mb-1"><%= t(".account_role") %>: <strong><%= t("roles.membership.#{membership&.role || "member"}") %></strong></p>
+  <p class="mb-0"><%= t(".email") %>: <%= current_user.email %></p>
 </section>

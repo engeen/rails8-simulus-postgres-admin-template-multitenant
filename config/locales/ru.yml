@@ -1,0 +1,89 @@
+ru:
+  app:
+    name: "Pub"
+  activerecord:
+    models:
+      user: "пользователя"
+    attributes:
+      user:
+        email: "Email"
+        password: "Пароль"
+        password_confirmation: "Подтверждение пароля"
+  flash:
+    admin_access_only: "Доступ только для администраторов."
+  accounts:
+    defaults:
+      personal_name: "Мой аккаунт"
+      admin_name: "Рабочее пространство администратора"
+  roles:
+    membership:
+      member: "Участник"
+      owner: "Владелец"
+  layout:
+    header:
+      admin_panel: "Панель администратора"
+      user_dashboard: "Пользовательский кабинет"
+      language: "Язык"
+    nav:
+      dashboard: "Дашборд"
+      keywords: "Ключевые слова"
+      sign_out: "Выйти"
+  admin:
+    dashboard:
+      index:
+        title: "Дашборд администратора"
+        heading: "Дашборд"
+        empty_state: "Дашборд пока пуст. Здесь появятся основные виджеты админки."
+        status_label: "Статус"
+        status_text: "Админ-панель подключена и готова к расширению."
+    keywords:
+      index:
+        title: "Ключевые слова"
+        heading: "Ключевые слова"
+        empty_state: "Раздел пока пуст."
+  dashboard:
+    index:
+      title: "Дашборд"
+      heading: "Дашборд"
+      intro: "Личный кабинет пользователя в стиле админского дашборда."
+      current_account: "Текущий аккаунт"
+      unassigned: "Не назначен"
+      account_label: "Аккаунт"
+      account_role: "Роль в аккаунте"
+      email: "Email"
+  devise:
+    shared:
+      links:
+        sign_in: "Уже есть аккаунт? Войти"
+        sign_up: "Создать аккаунт"
+        forgot_password: "Забыли пароль?"
+    sessions:
+      new:
+        title: "Вход"
+        heading: "Вход"
+        remember_me: "Запомнить меня"
+        submit: "Войти"
+    registrations:
+      new:
+        title: "Регистрация"
+        heading: "Создать аккаунт"
+        account_name: "Название аккаунта"
+        account_name_placeholder: "Acme Studio"
+        submit: "Создать аккаунт"
+    passwords:
+      new:
+        title: "Восстановление пароля"
+        heading: "Восстановление пароля"
+        submit: "Отправить инструкции"
+      edit:
+        title: "Сброс пароля"
+        heading: "Установить новый пароль"
+        new_password: "Новый пароль"
+        submit: "Обновить пароль"
+  errors:
+    messages:
+      not_saved:
+        one: "%{count} ошибка не позволила сохранить %{resource}:"
+        few: "%{count} ошибки не позволили сохранить %{resource}:"
+        many: "%{count} ошибок не позволили сохранить %{resource}:"
+        other: "%{count} ошибки не позволили сохранить %{resource}:"

@@ -1,9 +1,4 @@
 Rails.application.routes.draw do
-  devise_for :users, controllers: {
-    registrations: "users/registrations",
-    passwords: "users/passwords"
-  }
-
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
@@ -14,20 +9,27 @@ Rails.application.routes.draw do
   # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
-  namespace :admin do
-    get "/" => "dashboard#index"
-    resources :keywords, only: [:index]
-  end
+  scope "(:locale)", locale: /en|ru/ do
+    devise_for :users, controllers: {
+      registrations: "users/registrations",
+      passwords: "users/passwords"
+    }
 
-  get "/dashboard" => "dashboard#index", as: :dashboard
+    namespace :admin do
+      get "/" => "dashboard#index"
+      resources :keywords, only: [:index]
+    end
 
-  authenticated :user do
-    root to: "dashboard_redirect#show", as: :authenticated_root
-  end
+    get "/dashboard" => "dashboard#index", as: :dashboard
 
-  unauthenticated do
-    devise_scope :user do
-      root to: "devise/sessions#new", as: :unauthenticated_root
+    authenticated :user do
+      root to: "dashboard_redirect#show", as: :authenticated_root
+    end
+
+    unauthenticated do
+      devise_scope :user do
+        root to: "devise/sessions#new", as: :unauthenticated_root
+      end
     end
   end
 end

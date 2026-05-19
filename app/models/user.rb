@@ -30,6 +30,6 @@ class User < ApplicationRecord
     value = account_name.to_s.strip
     return value if value.present?
 
-    email.split("@").first.humanize.presence || "My account"
+    email.split("@").first.humanize.presence || I18n.t("accounts.defaults.personal_name")
   end
 end
