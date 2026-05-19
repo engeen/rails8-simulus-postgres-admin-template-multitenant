@@ -1,5 +1,8 @@
 Rails.application.routes.draw do
-  devise_for :users, skip: [:registrations]
+  devise_for :users, controllers: {
+    registrations: "users/registrations",
+    passwords: "users/passwords"
+  }
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
@@ -16,8 +19,10 @@ Rails.application.routes.draw do
     resources :keywords, only: [:index]
   end
 
+  get "/dashboard" => "dashboard#index", as: :dashboard
+
   authenticated :user do
-    root to: "admin/dashboard#index", as: :authenticated_root
+    root to: "dashboard_redirect#show", as: :authenticated_root
   end
 
   unauthenticated do

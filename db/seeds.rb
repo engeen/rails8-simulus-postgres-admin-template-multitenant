@@ -6,6 +6,7 @@ admin.assign_attributes(
   password: admin_password,
   password_confirmation: admin_password,
   role: :admin,
+  account_name: "Admin Workspace",
   confirmed_at: Time.current,
   confirmation_sent_at: Time.current
 )
